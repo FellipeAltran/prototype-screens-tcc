@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Figtree', sans-serif;
+            background-color: #e0e0e0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 448px;
+            padding: 32px 24px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-radius: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group.mt-4 {
+            margin-top: 1rem;
+        }
+
+        .input-label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: #000000;
+            margin-bottom: 0.25rem;
+        }
+
+        .text-input {
+            display: block;
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #fcba03;
+            box-shadow: 0 0 0 3px rgba(252, 186, 3, 0.2);
+        }
+
+        .button-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .auth-link {
+            font-size: 0.875rem;
+            color: #000000;
+            text-decoration: none;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: #fcba03;
+            color: #000000;
+        }
+
+        .btn-primary:hover {
+            background-color: #e6a700;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="auth-card">
+        <form method="POST" action="#">
+            <div class="form-group">
+                <label for="name" class="input-label">Nome</label>
+                <input id="name" class="text-input" type="text" name="name" required autofocus autocomplete="name">
+            </div>
+
+            <div class="form-group mt-4">
+                <label for="email" class="input-label">Email</label>
+                <input id="email" class="text-input" type="email" name="email" required autocomplete="username">
+            </div>
+
+            <div class="form-group mt-4">
+                <label for="password" class="input-label">Senha</label>
+                <input id="password" class="text-input" type="password" name="password" required
+                    autocomplete="new-password">
+            </div>
+
+            <div class="form-group mt-4">
+                <label for="password_confirmation" class="input-label">Confirmar Senha</label>
+                <input id="password_confirmation" class="text-input" type="password" name="password_confirmation"
+                    required autocomplete="new-password">
+            </div>
+
+            <div class="button-container">
+                <a class="auth-link" href="index.html">
+                    Já possui conta?
+                </a>
+
+                <a href="index.html">
+                    <button type="submit" class="btn btn-primary">
+                        Registrar
+                    </button>
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

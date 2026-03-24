@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Conta</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Figtree', sans-serif;
+            background-color: #e0e0e0;
+            margin: 0;
+            color: #000000;
+
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: #000000;
+            color: #d1d5db;
+            padding: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fcba03;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav li a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #d1d5db;
+            text-decoration: none;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s, color 0.2s;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav li a:hover {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
+        .sidebar-nav li a.active {
+            background-color: #fcba03;
+            color: #000000;
+            font-weight: 600;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid transparent;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #fcba03;
+            color: #000000;
+        }
+
+        .btn-primary:hover {
+            background-color: #e6a700;
+        }
+
+        .profile-container {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            padding: 2rem;
+        }
+
+        .profile-header {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-header h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .profile-grid > div {
+             width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #fcba03;
+            box-shadow: 0 0 0 3px rgba(252, 186, 3, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .form-actions {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            text-align: right;
+        }
+
+        .btn-danger {
+            background-color: #dc2626;
+            color: #ffffff;
+            margin-left: 1rem;
+        }
+
+        .btn-danger:hover {
+            background-color: #b91c1c;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">UTFPR Eventos</div>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard-autor.html">Dashboard Autor</a></li>
+                <li><a href="dashboard-organizador.html">Dashboard Organizador</a></li>
+                <li><a href="dashboard-revisor.html">Dashboard Revisor</a></li>
+                <li><a href="perfil-usuario.html" class="active">Minha Conta</a></li>
+                <li><a href="index.html">Sair</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <h1>Meu Perfil</h1>
+                    <p>Gerencie suas informações pessoais e configurações de conta.</p>
+                </div>
+
+                <form>
+                    <div class="profile-grid">
+                        <div>
+                            <h2 class="section-title">Informações Pessoais</h2>
+                            <div class="form-group">
+                                <label for="nome">Nome</label>
+                                <input type="text" id="nome" value="João da Silva" required>
+                            </div>
+                            <h2 class="section-title" style="margin-top: 2rem;">Dados de Contato</h2>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" value="joao.silva@utfpr.edu.br" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefone">Telefone</label>
+                                <input type="tel" id="telefone" value="(45) 99876-5432">
+                            </div>
+                        </div>
+
+                        </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

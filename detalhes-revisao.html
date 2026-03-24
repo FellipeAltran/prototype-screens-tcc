@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Submissão</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Figtree', sans-serif;
+            background-color: #e0e0e0;
+            margin: 0;
+            color: #000000;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: #000000;
+            color: #d1d5db;
+            padding: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fcba03;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav li a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #d1d5db;
+            text-decoration: none;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s, color 0.2s;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav li a:hover {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
+        .sidebar-nav li a.active {
+            background-color: #fcba03;
+            color: #000000;
+            font-weight: 600;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .panel {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .panel h2 {
+            font-size: 1.25rem;
+            margin: 0 0 1.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 1rem;
+        }
+
+        .detail-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #000000;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-content {
+            color: #333333;
+        }
+
+        .abstract-block {
+            background-color: #f9fafb;
+            border-left: 4px solid #fcba03;
+            padding: 1rem;
+            margin: 0;
+            border-radius: 0.25rem;
+            line-height: 1.6;
+        }
+
+        .file-attachment-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #f0f0f0;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .file-attachment-link:hover {
+            background-color: #d1d5db;
+        }
+
+        .file-attachment-link .file-name {
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .file-attachment-link .file-meta {
+            font-size: 0.75rem;
+            color: #333333;
+        }
+
+        .feedback-section .accordion-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            background-color: #f9fafb;
+            padding: 1rem;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .accordion-header .arrow {
+            font-size: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .accordion-content {
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .feedback-text {
+            font-size: 0.85rem;
+            color: #444;
+            font-style: italic;
+            line-height: 1.3;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-green {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-red {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .media-badge-mini {
+            background-color: #000;
+            color: #fcba03;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .review-grid-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .review-grid-display-detail {
+            display: grid;
+            grid-template-rows: 1fr;
+            gap: 1rem;
+            margin-top: 15px
+        }
+
+        .score-item {
+            background: #fdfdfd;
+            border: 1px solid #f0f0f0;
+            padding: 0.75rem;
+            border-radius: 6px;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .score-value {
+            font-weight: 800;
+            color: #000;
+            margin-left: 5px;
+            font-size: 1rem;
+        }
+
+        .score-obs {
+            margin: 5px 0 0 0;
+            font-size: 0.85rem;
+            color: #444;
+            font-style: italic;
+            line-height: 1.3;
+        }
+
+        .rev-title {
+            min-width: 150px;
+        }
+
+        .accordion-content {
+            padding: 1rem !important;
+        }
+
+        @media (max-width: 600px) {
+            .review-grid-display {
+                grid-template-columns: 1fr;
+            }
+
+            .header-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">UTFPR Eventos</div>
+            <ul class="sidebar-nav">
+                <li><a href="dashboard-autor.html">Dashboard Autor</a></li>
+                <li><a href="dashboard-organizador.html">Dashboard Organizador</a></li>
+                <li><a href="dashboard-revisor.html">Dashboard Revisor</a></li>
+                <li><a href="perfil-usuario.html">Minha Conta</a></li>
+                <li><a href="index.html">Sair</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="panel">
+                <h2>Detalhes da Submissão</h2>
+                <div class="detail-group">
+                    <span class="detail-label">Título do Artigo:</span>
+                    <span class="detail-content">O Impacto da IA na Otimização de Processos</span>
+                </div>
+
+                <div class="detail-group">
+                    <span class="detail-label">Resumo:</span>
+                    <blockquote class="abstract-block">
+                        Este artigo explora como algoritmos de Inteligência Artificial podem ser aplicados para otimizar
+                        processos industriais, resultando em maior eficiência e redução de custos. Analisamos três
+                        estudos de caso em diferentes setores, demonstrando a eficácia da abordagem proposta.
+                    </blockquote>
+                </div>
+
+                <div class="detail-group">
+                    <span class="detail-label">Autores e Coautores:</span>
+                    <span class="detail-content">Ana Clara Souza (ana.cs@email.com)</span>
+                </div>
+
+                <div class="detail-group">
+                    <span class="detail-label">Arquivo Enviado:</span>
+                    <a href="#" class="file-attachment-link">
+                        <span>📄</span>
+                        <span class="file-name">artigo_ia_processos_v1.pdf</span>
+                        <span class="file-meta">(2.1 MB)</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- <div class="panel feedback-section">
+                <h2>Revisões Recebidas</h2>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>Revisão 1 (Anônima)</span>
+                        <span class="arrow">▲</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="detail-group">
+                            <span class="status-badge status-green">Aprovado</span>
+                        </div>
+                        <div class="detail-group">
+                            <span class="detail-label">Comentários para o Autor:</span>
+                            <p class="feedback-text">Excelente trabalho. A metodologia está bem descrita e os resultados
+                                são promissores...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>Revisão 2 (Anônima)</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                </div>
+            </div> -->
+
+
+            <div class="panel feedback-section">
+                <h2>Revisões Recebidas</h2>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <div class="header-info">
+                            <span class="rev-title">Revisão 1 (Anônima)</span>
+                            <div class="header-badges">
+                                <span class="status-badge status-green">Aprovado</span>
+                                <span class="media-badge-mini">Média: 9.5</span>
+                            </div>
+                        </div>
+                        <span class="arrow">▲</span>
+                    </button>
+
+                    <div class="accordion-content">
+                        <div class="review-grid-display">
+                            <div class="score-item">
+                                <span class="score-label">Relevância:</span>
+                                <span class="score-value">10</span>
+                                <p class="score-obs">Tema extremamente atual e necessário para a área.</p>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Clareza:</span>
+                                <span class="score-value">9</span>
+                                <p class="score-obs">Texto muito bem escrito, apenas alguns termos técnicos sem sigla.
+                                    Texto muito bem escrito, apenas alguns termos técnicos sem sigla.
+                                </p>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Metodologia:</span>
+                                <span class="score-value">9</span>
+                                <p class="score-obs">Sólida e bem fundamentada.</p>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">Adequação:</span>
+                                <span class="score-value">10</span>
+                                <p class="score-obs">Perfeito para o escopo do evento.</p>
+                            </div>
+                        </div>
+
+
+                        <div class="review-grid-display-detail">
+                            <div class="score-item">
+                                <span class="score-label">Parecer Geral do Revisor:</span>
+                                <p class="feedback-text">O artigo apresenta uma contribuição significativa. Recomendo
+                                    fortemente a aceitação, observando apenas as pequenas correções gramaticais
+                                    sugeridas na
+                                    clareza.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <div class="header-info">
+                            <span class="rev-title">Revisão 2 (Anônima)</span>
+                            <div class="header-badges">
+                                <span class="status-badge status-red">Rejeitado</span>
+                                <span class="media-badge-mini">Média: 4.2</span>
+                            </div>
+                        </div>
+                        <span class="arrow">▼</span>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</body>
+
+</html>
